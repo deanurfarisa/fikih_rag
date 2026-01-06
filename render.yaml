@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: fikih-flask-app
+    env: python
+    #buildCommand: pip install -r src/webapp/requirements.txt
+    #startCommand: python src/webapp/app.py
+    #plan: free
+    buildCommand: pip install -r requirements-webapp.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --timeout 120 webapp_lora:app
+    plan: free
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.10.0
+    #buildCommand: pip install -r requirements.txt
+    #startCommand: python webapp_lora.py
+    #plan: free
+    #envVars:
+    #  - key: PORT
+    #    value: 5000
